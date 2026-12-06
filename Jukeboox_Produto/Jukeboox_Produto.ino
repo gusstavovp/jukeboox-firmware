@@ -22,9 +22,9 @@ const char PAINEL_HTML[] PROGMEM = R"JUKEBOX(<!doctype html>
 <div class="grid">
 <section class="card player" aria-label="Reprodução"><div class="disc" aria-hidden="true"></div><div>
 <div class="tag">AGORA TOCANDO</div><h2 class="track" id="title" aria-live="polite">Carregando…</h2><p id="subtitle"></p>
-<div class="controls"><button class="primary" id="next" disabled>Próxima faixa</button></div></div></section>
+<div class="controls"><button id="previous" disabled>Faixa anterior</button><button id="restart" disabled>Reiniciar faixa</button><button class="primary" id="next" disabled>Próxima faixa</button></div><p><small>O DFPlayer Mini permite reiniciar em 0:00.</small></p></div></section>
 <section class="card" aria-label="Controle de volume"><div class="vol"><h2><label for="volume">Volume</label></h2><output id="reading" for="volume">—</output></div>
-<input id="volume" type="range" min="0" max="20" value="0" disabled><div class="ends"><span>0</span><span id="max">20</span></div><p id="source"></p><p id="uid" aria-live="polite"></p></section>
+<input id="volume" type="range" min="0" max="30" value="0" disabled><div class="ends"><span>0</span><span id="max">30</span></div><p id="source"></p><p id="uid" aria-live="polite"></p></section>
 </div>
 <section class="card"><h2 id="queueTitle">Fila de reprodução</h2><ol id="queue"></ol><p id="notice" role="status"></p></section>
 
@@ -39,6 +39,8 @@ function render(){
  $('subtitle').textContent=s.index>=0?(s.status==='starting'?'Iniciando · ':'')+s.name+' · '+(s.index+1)+' de '+s.tracks.length:(s.status==='ended'?'Use Repetir para tocar o mesmo disco novamente.':s.status==='fault'?'Confira o Monitor Serial.':'Aproxime uma tag RFID cadastrada.');
  $('next').textContent=s.status==='ended'?'Repetir':'Próxima faixa';
  $('next').disabled=pending||(s.status!=='ended'&&(s.status!=='playing'||s.index+1>=s.tracks.length));
+ $('previous').disabled=pending||s.status!=='playing'||s.index===0;
+ $('restart').disabled=pending||s.status!=='playing';
  $('volume').disabled=s.status==='fault';
  $('volume').max=s.max; $('volume').value=draft??s.volume;
  $('reading').textContent=(draft??s.volume)+' / '+s.max;
@@ -79,7 +81,7 @@ async function refresh(){
   if(seen!==revision)return;
   $('badge').textContent='Sem resposta da ESP32';
   $('notice').textContent='Confira a conexão com o Wi-Fi da Jukeboox. Tentando novamente…';
-  $('volume').disabled=true; $('next').disabled=true;
+  for(const id of ['volume','next','previous','restart']) $(id).disabled=true;
  }finally{
   refreshing=false;
  }
@@ -107,6 +109,12 @@ $('next').onclick=()=>{
  if(!state||pending)return;
  send(state.status==='ended'?'/api/replay':'/api/next',{revision:state.revision});
 };
+for(const action of ['previous','restart']){
+ $(action).onclick=()=>{
+  if(!state||pending)return;
+  send('/api/'+action,{revision:state.revision});
+ };
+}
 refresh();
 setInterval(refresh,1000);
 </script></body></html>
@@ -114,19 +122,100 @@ setInterval(refresh,1000);
 
 constexpr int RFID_SS=5, RFID_SCK=18, RFID_MISO=19, RFID_MOSI=23, RFID_RST=22;
 constexpr int ESP_RX=32, ESP_TX=21;
-constexpr int VOLUME_MAX=20;
+constexpr int VOLUME_MAX=30;
 constexpr char REDE_WIFI[]="Jukeboox";
-constexpr char SENHA_WIFI[] = ""; // Preencha antes de gravar.
-static_assert(sizeof(SENHA_WIFI) >= 9 && sizeof(SENHA_WIFI) <= 64, "Defina SENHA_WIFI com 8 a 63 caracteres.");
+constexpr char SENHA_WIFI[]="Jukeboox-Configure"; // Altere antes de gravar.
 
-struct Faixa { uint16_t numero; const char *titulo; };
-struct Cadastro { const char *uid; const char *nome; const Faixa *faixas; size_t total; };
-// Os números correspondem a /MP3/0001.mp3, /MP3/0002.mp3 etc.
-const Faixa playlist[]={{1,"Abertura da noite"},{2,"Luzes da cidade"},{3,"Último refrão"}};
-const Faixa avulsa[]={{4,"Um lado do disco"}};
+struct Cadastro {
+  const char *uid;
+  uint8_t pasta;
+  const char *nome;
+  const char *const *titulos;
+  size_t total;
+};
+
+// O primeiro título de cada lista corresponde a 0001.mp3.
+const char *const gustavoAraujo[] = {
+  "A Mim E A Mais Ninguém",
+  "Audioslave - Like a Stone (Official Video)",
+  "Black Sabbath - War Pigs",
+  "Break",
+  "Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder",
+  "Floods",
+  "I Want You (She_s So Heavy) (Remastered 2009)",
+  "Meu Bem Querer",
+  "Oração",
+  "Queen - Killer Queen (Top Of The Pops, 1974)",
+  "Slipknot - Vermilion Pt. 2 [OFFICIAL VIDEO] [HD]",
+  "Sonífera ilha",
+};
+
+const char *const rayciaJordana[] = {
+  "Ana Frango Elétrico Insista em Mim",
+  "Deftones – 976-EVIL (Official Visualizer)",
+  "Deftones - Mascara",
+  "Deftones – Risk (Official Visualizer)",
+  "Evanescence - Bring Me To Life (Official HD Music Video)",
+  "girl in red - we fell in love in october",
+  "Guns N_ Roses - Sweet Child O_ Mine (Official Music Video)",
+  "Kids",
+  "Sad Girl",
+  "Type O Negative - I Don_t Wanna Be Me",
+};
+
+const char *const guilhermeSoares[] = {
+  "Charlie Brown Jr. - Dias De Luta, Dias De Glória",
+  "Cássia Eller - O Segundo Sol (Letra)",
+  "Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder",
+  "Anjo Querubim",
+  "MC Du Black, Delacruz - Tudo Aconteceu",
+  "Nada É para Sempre",
+  "Natiruts - Sorri, Sou Rei (Áudio Oficial) ft. Claudia Leitte",
+  "Natiruts, Amani Kush - Tudo Vai Dar Certo (Lyric Video)",
+  "No. 1 Party Anthem",
+  "Dilsinho - Péssimo Negócio (DVD Terra do Nunca Ao Vivo)",
+};
+
+const char *const pauloGabryel[] = {
+  "Beirut - Elephant Gun (Official Video)",
+  "Swing Lynn (Official Audio)",
+  "I Don_t Want to Set the World on Fire",
+  "Sha La Das - Those Years Are Over (OFFICIAL VIDEO)",
+  "Vera Lynn - We_ll Meet Again",
+  "Ficar Por Ficar",
+  "Tally Hall - Hidden in the Sand",
+  "Elis Regina & Adoniran Barbosa - Tiro ao álvaro",
+  "Ligia",
+  "Nat King Cole - L-O-V-E (Lyric Video)",
+};
+
+const char *const gustavoLima[] = {
+  "Zé Vaqueiro, Paula Fernandes - Traidor (Áudio Oficial)",
+  "Brincar de Amar",
+  "Garota de Ipanema - Tom Jobim (letra legendado)",
+  "Tudo outra vez",
+  "Monalisa",
+  "Um Caso por Acaso",
+  "Steve Lacy - oh yeah (Visualizer)",
+  "Mudar pra Que",
+  "Salve - Racionais Mcs",
+  "Gabriel o Pensador - Cachimbo da Paz",
+};
+
+// Para a pasta 06, informe a quantidade real de arquivos (1 a 4095).
+// Enquanto o catálogo estiver pendente, o painel pode exibir "Faixa 1", "Faixa 2" etc.
+constexpr size_t totalPasta06 = 0;
+static_assert(totalPasta06 <= 4095, "A pasta 06 suporta ate 4095 faixas");
+
+// Pastas 01 a 06 diretamente na raiz do microSD.
+// Substitua nullptr pelo UID confirmado, em maiúsculas e sem espaços.
 const Cadastro musicas[]={
-  {"236BD3BD","Seleção da jukebox",playlist,sizeof(playlist)/sizeof(playlist[0])},
-  {"95A8B889","Faixa avulsa",avulsa,sizeof(avulsa)/sizeof(avulsa[0])}
+  {nullptr,1,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
+  {nullptr,2,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])},
+  {nullptr,3,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
+  {nullptr,4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
+  {nullptr,5,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
+  {nullptr,6,"Playlist 06",nullptr,totalPasta06}
 };
 
 MFRC522 rfid(RFID_SS,RFID_RST);
@@ -173,9 +262,9 @@ void tocar(size_t indice) {
   estado=TOCANDO;
   inicioFaixa=millis();
   ++revisao;
-  const uint16_t numero=selecao->faixas[indice].numero;
-  Serial.printf("Comando de reprodução: /MP3/%04u.mp3\n", unsigned(numero));
-  player.playMp3Folder(numero);
+  const uint16_t numero=indice+1;
+  Serial.printf("Comando de reprodução: /%02u/%04u.mp3\n", unsigned(selecao->pasta), unsigned(numero));
+  player.playLargeFolder(selecao->pasta,numero);
 }
 
 void atualizarRFID(uint32_t agora) {
@@ -198,7 +287,7 @@ void atualizarRFID(uint32_t agora) {
   ++confirmacoes;
   ultimoUID=uid;
   for(const auto &entrada:musicas) {
-    if(uid!=entrada.uid) continue;
+    if(!entrada.uid || entrada.total==0 || uid!=entrada.uid) continue;
     if(selecao!=&entrada) {
       selecao=&entrada;
       tocar(0);
@@ -217,10 +306,7 @@ void atualizarAudio() {
       return;
     }
     if(tipo!=DFPlayerPlayFinished || estado!=TOCANDO || millis()-inicioFaixa<350) continue;
-    if(numero!=selecao->faixas[posicao].numero) {
-      Serial.printf("Fim UART de outra faixa: %d (esperava %u)\n",int(numero),unsigned(selecao->faixas[posicao].numero));
-      continue;
-    }
+    // Em reprodução por pasta, o módulo pode emitir um índice global do cartão.
     Serial.printf("Fim de faixa: %d\n", int(numero));
     if(posicao+1<selecao->total) tocar(posicao+1);
     else {
@@ -252,7 +338,13 @@ void enviarEstado() {
   if(selecao) {
     for(size_t i=0;i<selecao->total;++i) {
       if(i) json+=',';
-      stringJson(json,selecao->faixas[i].titulo);
+      if(selecao->titulos) {
+        stringJson(json,selecao->titulos[i]);
+      } else {
+        char titulo[16];
+        snprintf(titulo,sizeof(titulo),"Faixa %u",unsigned(i+1));
+        stringJson(json,titulo);
+      }
     }
   }
   json+="],\"index\":";
@@ -294,6 +386,16 @@ void iniciarWeb() {
       web.send(409);return;
     }
     tocar(posicao+1);
+    enviarEstado();
+  });
+  web.on("/api/previous",HTTP_POST,[](){
+    if(estado!=TOCANDO || posicao==0 || web.arg("revision")!=String(revisao)) {web.send(409);return;}
+    tocar(posicao-1);
+    enviarEstado();
+  });
+  web.on("/api/restart",HTTP_POST,[](){
+    if(estado!=TOCANDO || web.arg("revision")!=String(revisao)) {web.send(409);return;}
+    tocar(posicao);
     enviarEstado();
   });
   web.on("/api/replay",HTTP_POST,[](){
