@@ -124,7 +124,7 @@ constexpr int RFID_SS=5, RFID_SCK=18, RFID_MISO=19, RFID_MOSI=23, RFID_RST=22;
 constexpr int ESP_RX=32, ESP_TX=21;
 constexpr int VOLUME_MAX=30;
 constexpr char REDE_WIFI[]="Jukeboox";
-constexpr char SENHA_WIFI[]="Jukeboox-Configure"; // Altere antes de gravar.
+constexpr char SENHA_WIFI[]="jukeboox";
 
 struct Cadastro {
   const char *uid;

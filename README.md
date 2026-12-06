@@ -12,9 +12,9 @@ A ESP32 lê os discos RFID, controla o DFPlayer Mini e oferece um painel Wi-Fi l
 1. Use uma ESP32 DOIT DevKit V1, um RC522, um DFPlayer Mini, um microSD FAT32, um PAM8406 HW-301, dois alto-falantes compatíveis, fonte externa de 5 V, jack, protoboard, jumpers e a caixa. Consulte o esquema para montar a bancada com a alimentação desligada.
 2. No Arduino IDE, instale o pacote de placas **esp32** da Espressif e as bibliotecas [MFRC522](https://github.com/miguelbalboa/rfid) e [DFRobotDFPlayerMini](https://github.com/DFRobot/DFRobotDFPlayerMini). Abra o sketch, selecione a **DOIT ESP32 DEVKIT V1** e a porta da placa.
 3. Coloque as pastas `01` a `06` diretamente na raiz do microSD FAT32. Em cada pasta, comece em `0001.mp3` e siga sem lacunas. Exemplos: `/01/0001.mp3`, `/02/0001.mp3` e `/06/0001.mp3`. Confira a ordem na [tabela de faixas](docs/faixas-microsd.md).
-4. Ajuste `SENHA_WIFI` para uma senha própria de 8 a 63 caracteres e grave. Abra o Monitor Serial em **115200 baud**, aproxime um disco por vez e anote o UID exibido. Registre qual pasta pertence a cada disco.
+4. Grave o firmware na ESP32. Abra o Monitor Serial em **115200 baud**, aproxime um disco por vez e anote o UID exibido. Registre qual pasta pertence a cada disco.
 5. Na tabela `musicas`, troque o `nullptr` da coluna de UID pela sequência confirmada entre aspas, em maiúsculas e sem espaços. Use um UID diferente em cada entrada. Grave novamente.
-6. No celular, conecte-se à rede **Jukeboox** e acesse [o painel local](http://192.168.4.1/). Aproxime um disco cadastrado e confira o áudio, a faixa exibida, a troca de disco e os botões.
+6. No celular, conecte-se à rede **Jukeboox** com a senha `jukeboox` e acesse [o painel local](http://192.168.4.1/). Aproxime um disco cadastrado e confira o áudio, a faixa exibida, a troca de disco e os botões.
 
 | Pasta | Seleção no código | Faixas no catálogo | UID nesta revisão |
 | --- | --- | ---: | --- |
