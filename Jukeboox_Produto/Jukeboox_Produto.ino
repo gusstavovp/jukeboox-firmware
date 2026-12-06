@@ -223,14 +223,14 @@ const char *const rayciaJordana[] = {
 };
 
 // Pastas 01 a 06 diretamente na raiz do microSD.
-// Substitua nullptr pelo UID confirmado, em maiúsculas e sem espaços.
+// UIDs dos discos em maiúsculas e sem espaços.
 const Cadastro musicas[]={
-  {nullptr,1,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
-  {nullptr,2,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
-  {nullptr,3,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
-  {nullptr,4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
-  {nullptr,5,"Pedro Victor",pedroVictor,sizeof(pedroVictor)/sizeof(pedroVictor[0])},
-  {nullptr,6,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])}
+  {"E16BDADC",1,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
+  {"416F90DC",2,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
+  {"01CE92DC",3,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
+  {"01398ADC",4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
+  {"114A06DD",5,"Pedro Victor",pedroVictor,sizeof(pedroVictor)/sizeof(pedroVictor[0])},
+  {"B1B9C2CD",6,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])}
 };
 
 MFRC522 rfid(RFID_SS,RFID_RST);

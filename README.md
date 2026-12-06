@@ -13,16 +13,16 @@ A ESP32 lê os discos RFID, controla o DFPlayer Mini e oferece um painel Wi-Fi l
 2. No Arduino IDE, instale o pacote de placas **esp32** da Espressif e as bibliotecas [MFRC522](https://github.com/miguelbalboa/rfid) e [DFRobotDFPlayerMini](https://github.com/DFRobot/DFRobotDFPlayerMini). Abra o sketch, selecione a **DOIT ESP32 DEVKIT V1** e a porta da placa.
 3. Coloque as pastas `01` a `06` diretamente na raiz do microSD FAT32. Em cada pasta, comece em `0001.mp3` e siga sem lacunas. Exemplos: `/01/0001.mp3`, `/02/0001.mp3` e `/06/0001.mp3`. Confira a ordem na [tabela de faixas](docs/faixas-microsd.md).
 4. Grave o firmware na ESP32. Abra o Monitor Serial em **115200 baud**, aproxime um disco por vez e anote o UID exibido. Registre qual pasta pertence a cada disco.
-5. Na tabela `musicas`, troque o `nullptr` da coluna de UID pela sequência confirmada entre aspas, em maiúsculas e sem espaços. Use um UID diferente em cada entrada. Grave novamente.
+5. Os seis UIDs já estão cadastrados conforme a tabela abaixo. Ao substituir um disco, atualize o UID correspondente na tabela `musicas` e grave novamente.
 6. No celular, conecte-se à rede **Jukeboox** com a senha `jukeboox` e acesse [o painel local](http://192.168.4.1/). Aproxime um disco cadastrado e confira o áudio, a faixa exibida, a troca de disco e os botões.
 
 | Pasta | Seleção no código | Faixas no catálogo | UID nesta revisão |
 | --- | --- | ---: | --- |
-| 01 | Guilherme Soares | 10 | A confirmar |
-| 02 | Gustavo Araujo | 12 | A confirmar |
-| 03 | Gustavo Lima | 10 | A confirmar |
-| 04 | Paulo Gabryel | 10 | A confirmar |
-| 05 | Pedro Victor | 17 | A confirmar |
-| 06 | Raycia Jordana | 10 | A confirmar |
+| 01 | Guilherme Soares | 10 | `E16BDADC` |
+| 02 | Gustavo Araujo | 12 | `416F90DC` |
+| 03 | Gustavo Lima | 10 | `01CE92DC` |
+| 04 | Paulo Gabryel | 10 | `01398ADC` |
+| 05 | Pedro Victor | 17 | `114A06DD` |
+| 06 | Raycia Jordana | 10 | `B1B9C2CD` |
 
-As entradas sem UID confirmado ficam desativadas. A montagem da caixa está em andamento. A conferência final deve comparar as ligações e as faixas reais com esta revisão.
+A montagem da caixa está em andamento. A conferência final deve comparar as ligações e as faixas reais com esta revisão.
