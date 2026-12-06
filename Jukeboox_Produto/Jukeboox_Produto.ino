@@ -134,88 +134,103 @@ struct Cadastro {
   size_t total;
 };
 
-// O primeiro título de cada lista corresponde a 0001.mp3.
+// A ordem de cada lista segue os arquivos numerados no microSD.
+const char *const guilhermeSoares[] = {
+  "Anjo Querubim",
+  "Dilsinho - Péssimo Negócio (DVD Terra do Nunca Ao Vivo)",
+  "Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder",
+  "No. 1 Party Anthem",
+  "Cássia Eller - O Segundo Sol (Letra)",
+  "MC Du Black, Delacruz - Tudo Aconteceu",
+  "Nada É para Sempre",
+  "Natiruts - Sorri, Sou Rei (Áudio Oficial) ft. Claudia Leitte",
+  "Natiruts, Amani Kush - Tudo Vai Dar Certo (Lyric Video)",
+  "Charlie Brown Jr. - Dias De Luta, Dias De Glória",
+};
+
 const char *const gustavoAraujo[] = {
+  "Black Sabbath - War Pigs",
+  "Floods",
   "A Mim E A Mais Ninguém",
   "Audioslave - Like a Stone (Official Video)",
-  "Black Sabbath - War Pigs",
   "Break",
   "Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder",
-  "Floods",
-  "I Want You (She_s So Heavy) (Remastered 2009)",
   "Meu Bem Querer",
+  "I Want You (She_s So Heavy) (Remastered 2009)",
   "Oração",
   "Queen - Killer Queen (Top Of The Pops, 1974)",
   "Slipknot - Vermilion Pt. 2 [OFFICIAL VIDEO] [HD]",
   "Sonífera ilha",
 };
 
-const char *const rayciaJordana[] = {
-  "Ana Frango Elétrico Insista em Mim",
-  "Deftones – 976-EVIL (Official Visualizer)",
-  "Deftones - Mascara",
-  "Deftones – Risk (Official Visualizer)",
-  "Evanescence - Bring Me To Life (Official HD Music Video)",
-  "girl in red - we fell in love in october",
-  "Guns N_ Roses - Sweet Child O_ Mine (Official Music Video)",
-  "Kids",
-  "Sad Girl",
-  "Type O Negative - I Don_t Wanna Be Me",
-};
-
-const char *const guilhermeSoares[] = {
-  "Charlie Brown Jr. - Dias De Luta, Dias De Glória",
-  "Cássia Eller - O Segundo Sol (Letra)",
-  "Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder",
-  "Anjo Querubim",
-  "MC Du Black, Delacruz - Tudo Aconteceu",
-  "Nada É para Sempre",
-  "Natiruts - Sorri, Sou Rei (Áudio Oficial) ft. Claudia Leitte",
-  "Natiruts, Amani Kush - Tudo Vai Dar Certo (Lyric Video)",
-  "No. 1 Party Anthem",
-  "Dilsinho - Péssimo Negócio (DVD Terra do Nunca Ao Vivo)",
+const char *const gustavoLima[] = {
+  "Monalisa",
+  "Salve - Racionais Mcs",
+  "Brincar de Amar",
+  "Gabriel o Pensador - Cachimbo da Paz",
+  "Mudar pra Que",
+  "Steve Lacy - oh yeah (Visualizer)",
+  "Um Caso por Acaso",
+  "Zé Vaqueiro, Paula Fernandes - Traidor (Áudio Oficial)",
+  "Garota de Ipanema - Tom Jobim (letra legendado)",
+  "Tudo outra vez",
 };
 
 const char *const pauloGabryel[] = {
-  "Beirut - Elephant Gun (Official Video)",
-  "Swing Lynn (Official Audio)",
-  "I Don_t Want to Set the World on Fire",
-  "Sha La Das - Those Years Are Over (OFFICIAL VIDEO)",
-  "Vera Lynn - We_ll Meet Again",
-  "Ficar Por Ficar",
-  "Tally Hall - Hidden in the Sand",
   "Elis Regina & Adoniran Barbosa - Tiro ao álvaro",
+  "Ficar Por Ficar",
+  "I Don_t Want to Set the World on Fire",
   "Ligia",
+  "Swing Lynn (Official Audio)",
+  "Tally Hall - Hidden in the Sand",
+  "Vera Lynn - We_ll Meet Again",
+  "Beirut - Elephant Gun (Official Video)",
   "Nat King Cole - L-O-V-E (Lyric Video)",
+  "Sha La Das - Those Years Are Over (OFFICIAL VIDEO)",
 };
 
-const char *const gustavoLima[] = {
-  "Zé Vaqueiro, Paula Fernandes - Traidor (Áudio Oficial)",
-  "Brincar de Amar",
-  "Garota de Ipanema - Tom Jobim (letra legendado)",
-  "Tudo outra vez",
-  "Monalisa",
-  "Um Caso por Acaso",
-  "Steve Lacy - oh yeah (Visualizer)",
-  "Mudar pra Que",
-  "Salve - Racionais Mcs",
-  "Gabriel o Pensador - Cachimbo da Paz",
+const char *const pedroVictor[] = {
+  "Bateu a Química",
+  "Volta ao Mundo",
+  "Bruno & Marrone - Bijuteria (Ao Vivo)",
+  "Lindo Balão Azul",
+  "Luiz Gonzaga - Asa Branca (Áudio Oficial)",
+  "Mágica",
+  "Patati Patatá Agrama Foi Crescendo ( CD Os Grandes Sucessos )",
+  "01. Nosso Balão - Patati Patatá",
+  "Diferentes",
+  "Henrique e Juliano - Ele Quer Ser Eu - DVD Novas Histórias - Ao vivo em Recife",
+  "Mamonas Assassinas - Uma Arlinda Mulher (Lyric Video)",
+  "Primavera (feat. Biffe & Hakuro)",
+  "Robocop gay",
+  "A Dança do Macaco",
+  "Bike Rides",
+  "Henrique e Juliano Realidade ou fantasia Video DVD To Be Brasilia + Musica DVD Ao Vivo Em Brasilia",
+  "Pense em mim",
 };
 
-// A pasta 06 contém as 17 faixas de Pedro Victor.
-// Enquanto o catálogo estiver pendente, o painel pode exibir "Faixa 1", "Faixa 2" etc.
-constexpr size_t totalPasta06 = 17;
-static_assert(totalPasta06 <= 4095, "A pasta 06 suporta ate 4095 faixas");
+const char *const rayciaJordana[] = {
+  "Deftones - Mascara",
+  "Kids",
+  "Sad Girl",
+  "Evanescence - Bring Me To Life (Official HD Music Video)",
+  "girl in red - we fell in love in october",
+  "Guns N_ Roses - Sweet Child O_ Mine (Official Music Video)",
+  "Type O Negative - I Don_t Wanna Be Me",
+  "Ana Frango Elétrico Insista em Mim",
+  "Deftones – 976-EVIL (Official Visualizer)",
+  "Deftones – Risk (Official Visualizer)",
+};
 
 // Pastas 01 a 06 diretamente na raiz do microSD.
 // Substitua nullptr pelo UID confirmado, em maiúsculas e sem espaços.
 const Cadastro musicas[]={
-  {nullptr,1,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
-  {nullptr,2,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])},
-  {nullptr,3,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
+  {nullptr,1,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
+  {nullptr,2,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
+  {nullptr,3,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
   {nullptr,4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
-  {nullptr,5,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
-  {nullptr,6,"Pedro Victor",nullptr,totalPasta06}
+  {nullptr,5,"Pedro Victor",pedroVictor,sizeof(pedroVictor)/sizeof(pedroVictor[0])},
+  {nullptr,6,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])}
 };
 
 MFRC522 rfid(RFID_SS,RFID_RST);
@@ -338,13 +353,7 @@ void enviarEstado() {
   if(selecao) {
     for(size_t i=0;i<selecao->total;++i) {
       if(i) json+=',';
-      if(selecao->titulos) {
-        stringJson(json,selecao->titulos[i]);
-      } else {
-        char titulo[16];
-        snprintf(titulo,sizeof(titulo),"Faixa %u",unsigned(i+1));
-        stringJson(json,titulo);
-      }
+      stringJson(json,selecao->titulos[i]);
     }
   }
   json+="],\"index\":";
