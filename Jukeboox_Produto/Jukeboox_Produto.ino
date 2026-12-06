@@ -202,9 +202,9 @@ const char *const gustavoLima[] = {
   "Gabriel o Pensador - Cachimbo da Paz",
 };
 
-// Para a pasta 06, informe a quantidade real de arquivos (1 a 4095).
+// A pasta 06 contém as 17 faixas de Pedro Victor.
 // Enquanto o catálogo estiver pendente, o painel pode exibir "Faixa 1", "Faixa 2" etc.
-constexpr size_t totalPasta06 = 0;
+constexpr size_t totalPasta06 = 17;
 static_assert(totalPasta06 <= 4095, "A pasta 06 suporta ate 4095 faixas");
 
 // Pastas 01 a 06 diretamente na raiz do microSD.
@@ -215,7 +215,7 @@ const Cadastro musicas[]={
   {nullptr,3,"Guilherme Soares",guilhermeSoares,sizeof(guilhermeSoares)/sizeof(guilhermeSoares[0])},
   {nullptr,4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
   {nullptr,5,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
-  {nullptr,6,"Playlist 06",nullptr,totalPasta06}
+  {nullptr,6,"Pedro Victor",nullptr,totalPasta06}
 };
 
 MFRC522 rfid(RFID_SS,RFID_RST);
