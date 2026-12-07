@@ -229,8 +229,8 @@ const Cadastro musicas[]={
   {"416F90DC",2,"Gustavo Araujo",gustavoAraujo,sizeof(gustavoAraujo)/sizeof(gustavoAraujo[0])},
   {"01CE92DC",3,"Gustavo Lima",gustavoLima,sizeof(gustavoLima)/sizeof(gustavoLima[0])},
   {"01398ADC",4,"Paulo Gabryel",pauloGabryel,sizeof(pauloGabryel)/sizeof(pauloGabryel[0])},
-  {"114A06DD",5,"Pedro Victor",pedroVictor,sizeof(pedroVictor)/sizeof(pedroVictor[0])},
-  {"B1B9C2CD",6,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])}
+  {"B1BC05DD",5,"Pedro Victor",pedroVictor,sizeof(pedroVictor)/sizeof(pedroVictor[0])},
+  {"017741DD",6,"Raycia Jordana",rayciaJordana,sizeof(rayciaJordana)/sizeof(rayciaJordana[0])}
 };
 
 MFRC522 rfid(RFID_SS,RFID_RST);

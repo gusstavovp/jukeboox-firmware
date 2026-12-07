@@ -22,7 +22,7 @@ A ESP32 lê os discos RFID, controla o DFPlayer Mini e oferece um painel Wi-Fi l
 | 02 | Gustavo Araujo | 12 | `416F90DC` |
 | 03 | Gustavo Lima | 10 | `01CE92DC` |
 | 04 | Paulo Gabryel | 10 | `01398ADC` |
-| 05 | Pedro Victor | 17 | `114A06DD` |
-| 06 | Raycia Jordana | 10 | `B1B9C2CD` |
+| 05 | Pedro Victor | 17 | `B1BC05DD` |
+| 06 | Raycia Jordana | 10 | `017741DD` |
 
 A montagem da caixa está em andamento. A conferência final deve comparar as ligações e as faixas reais com esta revisão.
